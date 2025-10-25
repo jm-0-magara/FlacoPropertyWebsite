@@ -1,0 +1,2651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flaco Properties - Premium real estate valuation and property management services in Nairobi, Kenya. Expert consultancy for investors and property owners.">
+    <meta property="og:title" content="Flaco Properties - Premium Real Estate Services in Nairobi">
+    <meta property="og:description" content="Elevating Real Estate Excellence with professional valuation, property management, and consultancy services in Nairobi.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="img/house1.jpg">
+    <title>Flaco Properties - Premium Real Estate Services in Nairobi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+/* ==========================================
+   FLACO PROPERTIES - IMPROVED STYLES
+   ========================================== */
+
+:root {
+    --primary-black: #000000;
+    --secondary-black: #1a1a1a;
+    --light-black: #2d2d2d;
+    --primary-yellow: #FFD700;
+    --bright-yellow: #FFED4E;
+    --dark-yellow: #CCA700;
+    --pure-white: #FFFFFF;
+    --off-white: #F8F8F8;
+    --light-gray: #E5E5E5;
+    --medium-gray: #999999;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-fast: all 0.2s ease;
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.24);
+
+    --nav-height: 80px;
+}
+
+/* ==========================================
+   RESET & BASE STYLES
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--pure-white);
+    color: var(--secondary-black);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Focus states for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--primary-yellow);
+    outline-offset: 2px;
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    padding: 0.5rem 1rem;
+    z-index: 10000;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 0;
+    transition: var(--transition-smooth);
+    background: transparent;
+}
+
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 1rem 0;
+    box-shadow: var(--shadow-md);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.logo-flaco {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--primary-yellow);
+    letter-spacing: 0.1em;
+}
+
+.logo-properties {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 300;
+    color: var(--pure-white);
+    letter-spacing: 0.3em;
+    margin-top: -0.2rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--pure-white);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    transition: var(--transition-fast);
+    letter-spacing: 0.05em;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-yellow);
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-yellow);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0.5rem;
+    position: relative;
+    z-index: 1001;
+}
+
+.mobile-menu-btn span {
+    width: 25px;
+    height: 2px;
+    background: var(--pure-white);
+    transition: var(--transition-smooth);
+    display: block;
+}
+
+.mobile-menu-btn.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(7px);
+}
+
+.mobile-menu-btn.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-btn.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-7px);
+}
+
+.mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    z-index: 998;
+}
+
+.mobile-menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: var(--primary-black);
+    padding: 6rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    transition: var(--transition-smooth);
+    z-index: 999;
+    box-shadow: -4px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-nav-link {
+    color: var(--pure-white);
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition-fast);
+}
+
+.mobile-nav-link:hover {
+    color: var(--primary-yellow);
+    padding-left: 1rem;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+
+.hero {
+    position: relative;
+    min-height: 100vh;
+    height: 100svh; /* Modern viewport height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-slide-1 {
+    background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.7) 100%), 
+                      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23333" width="1200" height="800"/><text x="50%" y="50%" font-size="40" fill="%23666" text-anchor="middle">Property Image 1</text></svg>');
+}
+
+.hero-slide-2 {
+    background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.7) 100%), 
+                      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23444" width="1200" height="800"/><text x="50%" y="50%" font-size="40" fill="%23777" text-anchor="middle">Property Image 2</text></svg>');
+}
+
+.hero-slide-3 {
+    background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.7) 100%), 
+                      url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23555" width="1200" height="800"/><text x="50%" y="50%" font-size="40" fill="%23888" text-anchor="middle">Property Image 3</text></svg>');
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1400px;
+    padding: 0 3rem;
+    width: 100%;
+}
+
+.hero-text {
+    max-width: 900px;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    font-weight: 800;
+    color: var(--pure-white);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.title-line {
+    display: block;
+    animation: slideUp 1s ease-out forwards;
+    opacity: 0;
+}
+
+.title-line:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.title-line:nth-child(2) {
+    animation-delay: 0.4s;
+    background: linear-gradient(90deg, var(--pure-white) 0%, var(--primary-yellow) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    color: var(--light-gray);
+    margin-bottom: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    animation: fadeIn 1s ease-out 0.8s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+    animation: fadeIn 1s ease-out 1s forwards;
+    opacity: 0;
+}
+
+.btn {
+    padding: 1rem 2.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: 0;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    min-height: 48px; /* Touch target size */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    border: 2px solid var(--primary-yellow);
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--pure-white);
+    transition: var(--transition-smooth);
+    z-index: -1;
+}
+
+.btn-primary:hover::before {
+    left: 0;
+}
+
+.btn-primary:hover {
+    color: var(--primary-black);
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--pure-white);
+    border: 2px solid var(--pure-white);
+}
+
+.btn-secondary:hover {
+    background: var(--pure-white);
+    color: var(--primary-black);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary-black);
+    border: 2px solid var(--primary-black);
+}
+
+.btn-outline:hover {
+    background: var(--primary-black);
+    color: var(--primary-yellow);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.btn-loading::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    top: 50%;
+    left: 50%;
+    margin-left: -8px;
+    margin-top: -8px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    border-right-color: transparent;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+.scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    color: var(--pure-white);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--primary-yellow), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+    0%, 100% {
+        opacity: 0;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(20px);
+    }
+}
+
+/* ==========================================
+   CONTAINER & SECTIONS
+   ========================================== */
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+section {
+    padding: 8rem 0;
+    scroll-margin-top: var(--nav-height);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.section-label {
+    display: inline-block;
+    color: var(--primary-yellow);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.section-label::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: var(--primary-yellow);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--primary-black);
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+}
+
+.section-subtitle {
+    font-size: 1.2rem;
+    color: var(--medium-gray);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   SERVICES SECTION
+   ========================================== */
+
+.services {
+    background: var(--off-white);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+}
+
+.service-card {
+    background: var(--pure-white);
+    padding: 3rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    border: 1px solid var(--light-gray);
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-yellow);
+}
+
+.service-card.featured {
+    background: var(--primary-black);
+    color: var(--pure-white);
+    border-color: var(--primary-black);
+}
+
+.service-card.featured .service-title,
+.service-card.featured .service-description {
+    color: var(--pure-white);
+}
+
+.service-card.featured .service-features li {
+    color: var(--light-gray);
+}
+
+.service-card.featured .service-link {
+    color: var(--primary-yellow);
+}
+
+.featured-badge {
+    position: absolute;
+    top: -15px;
+    right: 3rem;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    padding: 0.5rem 1.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.service-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2rem;
+    transition: var(--transition-smooth);
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1);
+}
+
+.service-card.featured .service-icon {
+    background: var(--pure-white);
+}
+
+.service-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
+.service-title {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--primary-black);
+    margin-bottom: 1.5rem;
+}
+
+.service-description {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--medium-gray);
+    margin-bottom: 2rem;
+}
+
+.service-features {
+    list-style: none;
+    margin-bottom: 2rem;
+}
+
+.service-features li {
+    padding: 0.8rem 0;
+    padding-left: 2rem;
+    position: relative;
+    color: var(--secondary-black);
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.service-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--primary-yellow);
+    font-weight: 700;
+}
+
+.service-card.featured .service-features li {
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.service-link {
+    color: var(--primary-black);
+    font-weight: 600;
+    transition: var(--transition-fast);
+    display: inline-block;
+}
+
+.service-link:hover {
+    color: var(--primary-yellow);
+    padding-left: 0.5rem;
+}
+
+/* ==========================================
+   STATS SECTION
+   ========================================== */
+
+.stats {
+    background: var(--primary-black);
+    color: var(--pure-white);
+    padding: 6rem 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4rem;
+}
+
+.stat-item {
+    text-align: center;
+    position: relative;
+}
+
+.stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: -2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--primary-yellow), transparent);
+}
+
+.stat-number {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--primary-yellow);
+    line-height: 1;
+    margin-bottom: 1rem;
+}
+
+.stat-label {
+    font-size: 1.1rem;
+    color: var(--light-gray);
+    letter-spacing: 0.05em;
+}
+
+/* ==========================================
+   PROPERTIES SECTION
+   ========================================== */
+
+.properties {
+    background: var(--pure-white);
+}
+
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.property-card {
+    background: var(--pure-white);
+    border: 1px solid var(--light-gray);
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.property-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-yellow);
+}
+
+.property-image {
+    width: 100%;
+    height: 300px;
+    background: var(--light-gray);
+    position: relative;
+    overflow: hidden;
+}
+
+.property-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.property-card:hover .property-image img {
+    transform: scale(1.1);
+}
+
+.property-badge {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.property-details {
+    padding: 2rem;
+}
+
+.property-name {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--primary-black);
+    margin-bottom: 0.5rem;
+}
+
+.property-location {
+    color: var(--medium-gray);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.property-location::before {
+    content: '📍';
+}
+
+.property-features {
+    display: flex;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--light-gray);
+}
+
+.property-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.feature-value {
+    font-weight: 600;
+    color: var(--primary-black);
+    font-size: 1.1rem;
+}
+
+.feature-label {
+    color: var(--medium-gray);
+    font-size: 0.85rem;
+}
+
+.property-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.property-price {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-yellow);
+}
+
+.view-btn {
+    padding: 0.8rem 1.5rem;
+    background: var(--primary-black);
+    color: var(--pure-white);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: var(--transition-fast);
+    min-height: 44px;
+}
+
+.view-btn:hover {
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+}
+
+/* ==========================================
+   ABOUT SECTION
+   ========================================== */
+
+.about {
+    background: var(--off-white);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.about-content .section-label::after {
+    left: 0;
+    transform: none;
+}
+
+.about-content .section-title {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--medium-gray);
+    margin-bottom: 2rem;
+}
+
+.about-highlights {
+    list-style: none;
+    margin: 2rem 0;
+}
+
+.about-highlights li {
+    padding: 1rem 0;
+    padding-left: 2.5rem;
+    position: relative;
+    color: var(--secondary-black);
+    font-weight: 500;
+}
+
+.about-highlights li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-yellow);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.about-images {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    height: 600px;
+}
+
+.about-image {
+    background: var(--light-gray);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-image:first-child {
+    grid-row: 1 / 3;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================
+   TESTIMONIALS SECTION
+   ========================================== */
+
+.testimonials {
+    background: var(--pure-white);
+}
+
+.testimonials-slider {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+
+.testimonial-card {
+    background: var(--off-white);
+    padding: 3rem;
+    border-left: 4px solid var(--primary-yellow);
+    transition: var(--transition-smooth);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.testimonial-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: var(--secondary-black);
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-yellow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary-black);
+}
+
+.author-info h4 {
+    font-weight: 600;
+    color: var(--primary-black);
+    margin-bottom: 0.3rem;
+}
+
+.author-info p {
+    color: var(--medium-gray);
+    font-size: 0.9rem;
+}
+
+/* ==========================================
+   CONTACT SECTION
+   ========================================== */
+
+.contact {
+    background: var(--pure-white);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+}
+
+.contact-info .section-label::after {
+    left: 0;
+    transform: none;
+}
+
+.contact-info .section-title {
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+.contact-description {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--medium-gray);
+    margin-bottom: 3rem;
+}
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.contact-detail {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.contact-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.contact-detail h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--primary-black);
+}
+
+.contact-detail p {
+    color: var(--medium-gray);
+    line-height: 1.6;
+}
+
+.business-hours {
+    padding: 2rem;
+    background: var(--off-white);
+    border-left: 4px solid var(--primary-yellow);
+}
+
+.business-hours h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--primary-black);
+}
+
+.business-hours p {
+    color: var(--medium-gray);
+    margin-bottom: 0.5rem;
+}
+
+.contact-form-container {
+    background: var(--off-white);
+    padding: 3rem;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.form-group {
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--secondary-black);
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid var(--light-gray);
+    background: var(--pure-white);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    transition: var(--transition-fast);
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--primary-yellow);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+.form-error {
+    color: #d32f2f;
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+    display: none;
+}
+
+.form-group.error input,
+.form-group.error textarea,
+.form-group.error select {
+    border-color: #d32f2f;
+}
+
+.form-group.error .form-error {
+    display: block;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.footer {
+    background: var(--primary-black);
+    color: var(--pure-white);
+    padding: 5rem 0 2rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.footer-logo {
+    margin-bottom: 1.5rem;
+}
+
+.footer-description {
+    color: var(--light-gray);
+    line-height: 1.8;
+}
+
+.footer-col h4 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--primary-yellow);
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.footer-links a {
+    color: var(--light-gray);
+    transition: var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--primary-yellow);
+    padding-left: 0.5rem;
+}
+
+.newsletter-form {
+    display: flex;
+    margin-top: 1rem;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 1rem;
+    border: 2px solid var(--light-black);
+    background: var(--secondary-black);
+    color: var(--pure-white);
+    outline: none;
+    transition: var(--transition-fast);
+}
+
+.newsletter-form input:focus {
+    border-color: var(--primary-yellow);
+}
+
+.newsletter-form button {
+    padding: 1rem 1.5rem;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    font-weight: 600;
+    transition: var(--transition-fast);
+}
+
+.newsletter-form button:hover {
+    background: var(--bright-yellow);
+}
+
+.footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-bottom p {
+    color: var(--medium-gray);
+}
+
+.footer-social {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light-gray);
+    transition: var(--transition-fast);
+    font-size: 1.2rem;
+}
+
+.footer-social a:hover {
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    border-color: var(--primary-yellow);
+}
+
+/* ==========================================
+   BACK TO TOP BUTTON
+   ========================================== */
+
+.back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+    z-index: 998;
+    box-shadow: var(--shadow-lg);
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--primary-black);
+    color: var(--primary-yellow);
+    transform: translateY(-5px);
+}
+
+/* ==========================================
+   MODAL STYLES
+   ========================================== */
+
+.property-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition-smooth);
+}
+
+.property-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+}
+
+.modal-content {
+    position: relative;
+    background: white;
+    padding: 3rem;
+    max-width: 600px;
+    width: 90%;
+    z-index: 1;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 2rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    transition: var(--transition-fast);
+}
+
+.modal-close:hover {
+    color: var(--primary-yellow);
+    transform: rotate(90deg);
+}
+
+.modal-content h2 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.modal-content p {
+    margin-bottom: 1rem;
+    color: var(--medium-gray);
+}
+
+/* ==========================================
+   NOTIFICATION STYLES
+   ========================================== */
+
+.notification {
+    position: fixed;
+    top: 100px;
+    right: 30px;
+    padding: 1.5rem 2rem;
+    background: var(--primary-yellow);
+    color: var(--primary-black);
+    font-weight: 600;
+    box-shadow: var(--shadow-xl);
+    z-index: 10000;
+    max-width: 400px;
+    animation: slideInRight 0.5s ease-out;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+}
+
+.notification.notification-error {
+    background: #d32f2f;
+    color: white;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutRight {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   ANIMATIONS & EFFECTS
+   ========================================== */
+
+[data-aos] {
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+[data-aos].aos-animate {
+    opacity: 1;
+}
+
+[data-aos="fade-up"] {
+    transform: translateY(30px);
+}
+
+[data-aos="fade-up"].aos-animate {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1200px) {
+    .hero-title {
+        font-size: 4rem;
+    }
+
+    .section-title {
+        font-size: 3rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .properties-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+
+    .stat-item:nth-child(2)::after {
+        display: none;
+    }
+}
+
+@media (max-width: 968px) {
+    .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .about-images {
+        height: 500px;
+    }
+
+    .testimonials-slider {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 2rem;
+    }
+
+    .nav-container {
+        padding: 0 2rem;
+    }
+
+    section {
+        padding: 5rem 0;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .section-title {
+        font-size: 2.5rem;
+    }
+
+    .properties-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .stat-item::after {
+        display: none;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .contact-form-container {
+        padding: 2rem;
+    }
+
+    .modal-content {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .stat-number {
+        font-size: 3rem;
+    }
+
+    .contact-form-container {
+        padding: 1.5rem;
+    }
+
+    .service-card,
+    .testimonial-card {
+        padding: 2rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Skip to main content -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-flaco">FLACO</span>
+                <span class="logo-properties">PROPERTIES</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#properties" class="nav-link">Properties</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" class="mobile-nav-link">Home</a>
+        <a href="#services" class="mobile-nav-link">Services</a>
+        <a href="#properties" class="mobile-nav-link">Properties</a>
+        <a href="#about" class="mobile-nav-link">About</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-slider">
+                <div class="hero-slide hero-slide-1 active" role="img" aria-label="Luxury property showcase"></div>
+                <div class="hero-slide hero-slide-2" role="img" aria-label="Modern estate property"></div>
+                <div class="hero-slide hero-slide-3" role="img" aria-label="Premium real estate property"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        <span class="title-line">Elevating Real Estate</span>
+                        <span class="title-line">Excellence in Nairobi</span>
+                    </h1>
+                    <p class="hero-subtitle">Premium Valuation & Property Management Services</p>
+                    <div class="hero-buttons">
+                        <a href="#services" class="btn btn-primary">Our Services</a>
+                        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll">
+                <div class="scroll-indicator">
+                    <span>Scroll</span>
+                    <div class="scroll-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Properties Managed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1200">0</div>
+                        <div class="stat-label">Valuations Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="98">0</div>
+                        <div class="stat-label">Client Satisfaction %</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="15">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">What We Offer</span>
+                    <h2 class="section-title">Our Expertise</h2>
+                    <p class="section-subtitle">Delivering exceptional real estate solutions tailored to your needs</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M32 8L8 24V52H24V36H40V52H56V24L32 8Z" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Property Valuation</h3>
+                        <p class="service-description">
+                            Comprehensive property assessments using advanced methodologies and market insights.
+                            Our expert valuers deliver accurate, reliable reports for all property types.
+                        </p>
+                        <ul class="service-features">
+                            <li>Market Value Assessment</li>
+                            <li>Investment Analysis</li>
+                            <li>Professional Reports</li>
+                            <li>Regulatory Compliance</li>
+                        </ul>
+                        <a href="#contact" class="service-link">Learn More →</a>
+                    </div>
+
+                    <div class="service-card featured" data-aos="fade-up">
+                        <div class="featured-badge">Most Popular</div>
+                        <div class="service-icon">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="12" y="12" width="40" height="40" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 24H52M28 12V52M44 32V52" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Property Management</h3>
+                        <p class="service-description">
+                            End-to-end property management solutions that maximize returns and ensure peace of mind.
+                            From tenant relations to maintenance, we handle it all.
+                        </p>
+                        <ul class="service-features">
+                            <li>Tenant Screening & Management</li>
+                            <li>Rent Collection & Accounting</li>
+                            <li>Maintenance Coordination</li>
+                            <li>Regular Property Inspections</li>
+                        </ul>
+                        <a href="#contact" class="service-link">Learn More →</a>
+                    </div>
+
+                    <div class="service-card" data-aos="fade-up">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="3"/>
+                                <path d="M32 20V32L40 40" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">Consultancy Services</h3>
+                        <p class="service-description">
+                            Strategic real estate advisory for investors, developers, and property owners.
+                            Expert guidance to navigate the Nairobi property market successfully.
+                        </p>
+                        <ul class="service-features">
+                            <li>Investment Strategy</li>
+                            <li>Market Research</li>
+                            <li>Portfolio Optimization</li>
+                            <li>Risk Assessment</li>
+                        </ul>
+                        <a href="#contact" class="service-link">Learn More →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Properties Showcase -->
+        <section id="properties" class="properties">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Portfolio</span>
+                    <h2 class="section-title">Featured Properties</h2>
+                    <p class="section-subtitle">Discover exceptional properties we manage across Nairobi</p>
+                </div>
+
+                <div class="properties-grid">
+                    <div class="property-card" data-aos="fade-up">
+                        <div class="property-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ddd' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23999' text-anchor='middle' dy='.3em'%3EModern Villa%3C/text%3E%3C/svg%3E" alt="Modern luxury villa in Westlands, Nairobi">
+                            <div class="property-badge">Featured</div>
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-name">Modern Luxury Villa</h3>
+                            <p class="property-location">Westlands, Nairobi</p>
+                            <div class="property-features">
+                                <div class="property-feature">
+                                    <span class="feature-value">5</span>
+                                    <span class="feature-label">Bedrooms</span>
+                                </div>
+                                <div class="property-feature">
+                                    <span class="feature-value">4</span>
+                                    <span class="feature-label">Bathrooms</span>
+                                </div>
+                                <div class="property-feature">
+                                    <span class="feature-value">450</span>
+                                    <span class="feature-label">SQM</span>
+                                </div>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price">KSh 85M</div>
+                                <button class="view-btn" data-property="Modern Luxury Villa" data-location="Westlands, Nairobi">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-aos="fade-up">
+                        <div class="property-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ccc' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23888' text-anchor='middle' dy='.3em'%3EApartment%3C/text%3E%3C/svg%3E" alt="Elegant apartment in Kilimani with city views">
+                            <div class="property-badge">New</div>
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-name">Elegant Apartment</h3>
+                            <p class="property-location">Kilimani, Nairobi</p>
+                            <div class="property-features">
+                                <div class="property-feature">
+                                    <span class="feature-value">3</span>
+                                    <span class="feature-label">Bedrooms</span>
+                                </div>
+                                <div class="property-feature">
+                                    <span class="feature-value">2</span>
+                                    <span class="feature-label">Bathrooms</span>
+                                </div>
+                                <div class="property-feature">
+                                    <span class="feature-value">180</span>
+                                    <span class="feature-label">SQM</span>
+                                </div>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price">KSh 25M</div>
+                                <button class="view-btn" data-property="Elegant Apartment" data-location="Kilimani, Nairobi">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="property-card" data-aos="fade-up">
+                        <div class="property-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23bbb' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='18' fill='%23777' text-anchor='middle' dy='.3em'%3EFamily Home%3C/text%3E%3C/svg%3E" alt="Spacious family home in Karen with garden">
+                        </div>
+                        <div class="property-details">
+                            <h3 class="property-name">Spacious Family Home</h3>
+                            <p class="property-location">Karen, Nairobi</p>
+                            <div class="property-features">
+                                <div class="property-feature">
+                                    <span class="feature-value">6</span>
+                                    <span class="feature-label">Bedrooms</span>
+                                </div>
+                                <div class="property-feature">
+                                    <span class="feature-value">5</span>
+                                    <span class="feature-label">Bathrooms</span>
+                                </div>
+                                <div class="property-feature">
+                                    <span class="feature-value">600</span>
+                                    <span class="feature-label">SQM</span>
+                                </div>
+                            </div>
+                            <div class="property-footer">
+                                <div class="property-price">KSh 120M</div>
+                                <button class="view-btn" data-property="Spacious Family Home" data-location="Karen, Nairobi">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="section-label">Who We Are</span>
+                        <h2 class="section-title">Your Trusted Real Estate Partner</h2>
+                        <p class="about-text">
+                            With over 15 years of experience in the Nairobi real estate market, Flaco Properties has established itself as a leading provider of property valuation, management, and consultancy services.
+                        </p>
+                        <p class="about-text">
+                            Our team of certified professionals combines local market expertise with international best practices to deliver exceptional results for our clients.
+                        </p>
+                        <ul class="about-highlights">
+                            <li>Licensed and certified property valuers</li>
+                            <li>Comprehensive property management solutions</li>
+                            <li>Transparent and ethical business practices</li>
+                            <li>Dedicated client support team</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary">Partner With Us</a>
+                    </div>
+                    <div class="about-images">
+                        <div class="about-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Crect fill='%23ddd' width='400' height='600'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%23999' text-anchor='middle' dy='.3em'%3ETeam%3C/text%3E%3C/svg%3E" alt="Flaco Properties professional team">
+                        </div>
+                        <div class="about-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23ccc' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%23888' text-anchor='middle' dy='.3em'%3EOffice%3C/text%3E%3C/svg%3E" alt="Flaco Properties office building">
+                        </div>
+                        <div class="about-image">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23bbb' width='400' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='20' fill='%23777' text-anchor='middle' dy='.3em'%3EClients%3C/text%3E%3C/svg%3E" alt="Satisfied clients with Flaco Properties">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Client Reviews</span>
+                    <h2 class="section-title">What Our Clients Say</h2>
+                    <p class="section-subtitle">Real experiences from property owners and investors we've served</p>
+                </div>
+
+                <div class="testimonials-slider">
+                    <div class="testimonial-card" data-aos="fade-up">
+                        <p class="testimonial-text">
+                            "Flaco Properties transformed our property management experience. Their professionalism and attention to detail is unmatched. Highly recommended for anyone seeking reliable property services in Nairobi."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">JK</div>
+                            <div class="author-info">
+                                <h4>James Kariuki</h4>
+                                <p>Property Owner, Westlands</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card" data-aos="fade-up">
+                        <p class="testimonial-text">
+                            "The valuation report was thorough, accurate, and delivered on time. Their market insights helped us make an informed investment decision. Exceptional service from start to finish."
+                        </p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SM</div>
+                            <div class="author-info">
+                                <h4>Sarah Mwangi</h4>
+                                <p>Real Estate Investor</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <span class="section-label">Get in Touch</span>
+                        <h2 class="section-title">Let's Discuss Your Property Needs</h2>
+                        <p class="contact-description">
+                            Whether you need a property valuation, management services, or expert consultation,
+                            our team is ready to assist you. Reach out today for a personalized solution.
+                        </p>
+
+                        <div class="contact-details">
+                            <div class="contact-detail">
+                                <div class="contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M21 10C21 17 12 23 12 23S3 17 3 10C3 5.02944 7.02944 1 12 1C16.9706 1 21 5.02944 21 10Z" stroke="currentColor" stroke-width="2"/>
+                                        <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Location</h4>
+                                    <p>Nairobi, Kenya</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail">
+                                <div class="contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 8L10.89 13.26C11.5387 13.6778 12.4613 13.6778 13.11 13.26L21 8M5 19H19C20.1046 19 21 18.1046 21 17V7C21 5.89543 20.1046 5 19 5H5C3.89543 5 3 5.89543 3 7V17C3 18.1046 3.89543 19 5 19Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>info@flacoproperties.co.ke</p>
+                                </div>
+                            </div>
+
+                            <div class="contact-detail">
+                                <div class="contact-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 5C3 3.89543 3.89543 3 5 3H8.27924C8.70967 3 9.09181 3.27543 9.22792 3.68377L10.7257 8.17721C10.8831 8.64932 10.6694 9.16531 10.2243 9.38787L7.96701 10.5165C9.06925 12.9612 11.0388 14.9308 13.4835 16.033L14.6121 13.7757C14.8347 13.3306 15.3507 13.1169 15.8228 13.2743L20.3162 14.7721C20.7246 14.9082 21 15.2903 21 15.7208V19C21 20.1046 20.1046 21 19 21H18C9.71573 21 3 14.2843 3 6V5Z" stroke="currentColor" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+254 700 000 000</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="business-hours">
+                            <h4>Business Hours</h4>
+                            <p>Monday - Friday: 8:00 AM - 6:00 PM</p>
+                            <p>Saturday: 9:00 AM - 2:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-container">
+                        <form class="contact-form" id="contactForm" novalidate>
+                            <div class="form-group">
+                                <label for="name">Your Name *</label>
+                                <input type="text" id="name" name="name" required aria-required="true">
+                                <span class="form-error">Please enter your name</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required aria-required="true">
+                                <span class="form-error">Please enter a valid email address</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required aria-required="true">
+                                <span class="form-error">Please enter your phone number</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="service">Service Required *</label>
+                                <select id="service" name="service" required aria-required="true">
+                                    <option value="">-- Please Select --</option>
+                                    <option value="valuation">Property Valuation</option>
+                                    <option value="management">Property Management</option>
+                                    <option value="consultancy">Consultancy Services</option>
+                                    <option value="other">Other Inquiry</option>
+                                </select>
+                                <span class="form-error">Please select a service</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Your Message *</label>
+                                <textarea id="message" name="message" rows="4" required aria-required="true"></textarea>
+                                <span class="form-error">Please enter your message</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <span class="logo-flaco">FLACO</span>
+                        <span class="logo-properties">PROPERTIES</span>
+                    </div>
+                    <p class="footer-description">
+                        Nairobi's trusted partner for property valuation and management excellence.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#properties">Properties</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#services">Property Valuation</a></li>
+                        <li><a href="#services">Property Management</a></li>
+                        <li><a href="#services">Consultancy</a></li>
+                        <li><a href="#contact">Get a Quote</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Subscribe for property market insights</p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" placeholder="Your email" required aria-label="Email for newsletter">
+                        <button type="submit" aria-label="Subscribe to newsletter">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Flaco Properties. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <!-- Property Modal Template -->
+    <div class="property-modal" id="propertyModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">&times;</button>
+            <h2 id="modalPropertyName"></h2>
+            <p id="modalPropertyLocation"></p>
+            <p style="margin-top: 1rem; color: #666;">For more information about this property, including detailed specifications, pricing, and viewing arrangements, please contact us directly.</p>
+            <a href="#contact" class="btn btn-primary" style="display: inline-block; margin-top: 2rem;">Get in Touch</a>
+        </div>
+    </div>
+
+    <script>
+// ==========================================
+// FLACO PROPERTIES - IMPROVED JAVASCRIPT
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // ==========================================
+    // NAVIGATION FUNCTIONALITY
+    // ==========================================
+
+    const navbar = document.getElementById('navbar');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    // Navbar scroll effect
+    function handleNavbarScroll() {
+        if (window.scrollY > 100) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    }
+
+    window.addEventListener('scroll', handleNavbarScroll);
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+        const isActive = mobileMenu.classList.toggle('active');
+        mobileMenuOverlay.classList.toggle('active');
+        mobileMenuBtn.classList.toggle('active');
+        mobileMenuBtn.setAttribute('aria-expanded', isActive);
+        
+        // Prevent body scroll when menu is open
+        document.body.classList.toggle('modal-open', isActive);
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+    
+    // Close mobile menu when clicking overlay
+    mobileMenuOverlay.addEventListener('click', toggleMobileMenu);
+
+    // Close mobile menu when clicking a link
+    mobileNavLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            if (mobileMenu.classList.contains('active')) {
+                toggleMobileMenu();
+            }
+        });
+    });
+
+    // Active navigation link on scroll
+    const sections = document.querySelectorAll('section[id]');
+
+    function highlightNavigation() {
+        const scrollPosition = window.scrollY + 100;
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.offsetHeight;
+            const sectionId = section.getAttribute('id');
+
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }
+
+    window.addEventListener('scroll', debounce(highlightNavigation, 100));
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+
+            if (targetId === '#') return;
+
+            const targetSection = document.querySelector(targetId);
+            if (targetSection) {
+                const offsetTop = targetSection.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // ==========================================
+    // HERO SLIDER
+    // ==========================================
+
+    const slides = document.querySelectorAll('.hero-slide');
+    let currentSlide = 0;
+    let sliderInterval;
+
+    function nextSlide() {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + 1) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+
+    function startSlider() {
+        sliderInterval = setInterval(nextSlide, 5000);
+    }
+
+    function stopSlider() {
+        clearInterval(sliderInterval);
+    }
+
+    // Use Page Visibility API to pause when tab not visible
+    document.addEventListener('visibilitychange', function() {
+        if (document.hidden) {
+            stopSlider();
+        } else {
+            startSlider();
+        }
+    });
+
+    startSlider();
+
+    // ==========================================
+    // STATS COUNTER ANIMATION
+    // ==========================================
+
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let hasAnimated = false;
+
+    function animateStats() {
+        if (hasAnimated) return;
+
+        const statsSection = document.querySelector('.stats');
+        if (!statsSection) return;
+
+        const statsPosition = statsSection.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.3;
+
+        if (statsPosition < screenPosition) {
+            hasAnimated = true;
+
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.getAttribute('data-target'));
+                const duration = 2000;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        stat.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+    }
+
+    window.addEventListener('scroll', debounce(animateStats, 100));
+
+    // ==========================================
+    // SCROLL ANIMATIONS (Intersection Observer)
+    // ==========================================
+
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('aos-animate');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('[data-aos]').forEach(element => {
+        observer.observe(element);
+    });
+
+    // ==========================================
+    // BACK TO TOP BUTTON
+    // ==========================================
+
+    const backToTopBtn = document.getElementById('backToTop');
+
+    function handleBackToTop() {
+        if (window.scrollY > 500) {
+            backToTopBtn.classList.add('visible');
+        } else {
+            backToTopBtn.classList.remove('visible');
+        }
+    }
+
+    window.addEventListener('scroll', debounce(handleBackToTop, 100));
+
+    backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // ==========================================
+    // CONTACT FORM HANDLING
+    // ==========================================
+
+    const contactForm = document.getElementById('contactForm');
+
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    function validatePhone(phone) {
+        const re = /^[\d\s\+\-\(\)]+$/;
+        return re.test(phone) && phone.replace(/\D/g, '').length >= 9;
+    }
+
+    function showFieldError(field, message) {
+        const formGroup = field.closest('.form-group');
+        formGroup.classList.add('error');
+        const errorElement = formGroup.querySelector('.form-error');
+        if (message) {
+            errorElement.textContent = message;
+        }
+    }
+
+    function clearFieldError(field) {
+        const formGroup = field.closest('.form-group');
+        formGroup.classList.remove('error');
+    }
+
+    function validateForm(form) {
+        let isValid = true;
+        
+        const nameField = form.querySelector('#name');
+        const emailField = form.querySelector('#email');
+        const phoneField = form.querySelector('#phone');
+        const serviceField = form.querySelector('#service');
+        const messageField = form.querySelector('#message');
+
+        // Clear all errors first
+        form.querySelectorAll('.form-group').forEach(group => {
+            group.classList.remove('error');
+        });
+
+        // Validate name
+        if (!nameField.value.trim()) {
+            showFieldError(nameField, 'Please enter your name');
+            isValid = false;
+        }
+
+        // Validate email
+        if (!emailField.value.trim()) {
+            showFieldError(emailField, 'Please enter your email address');
+            isValid = false;
+        } else if (!validateEmail(emailField.value)) {
+            showFieldError(emailField, 'Please enter a valid email address');
+            isValid = false;
+        }
+
+        // Validate phone
+        if (!phoneField.value.trim()) {
+            showFieldError(phoneField, 'Please enter your phone number');
+            isValid = false;
+        } else if (!validatePhone(phoneField.value)) {
+            showFieldError(phoneField, 'Please enter a valid phone number');
+            isValid = false;
+        }
+
+        // Validate service
+        if (!serviceField.value) {
+            showFieldError(serviceField, 'Please select a service');
+            isValid = false;
+        }
+
+        // Validate message
+        if (!messageField.value.trim()) {
+            showFieldError(messageField, 'Please enter your message');
+            isValid = false;
+        } else if (messageField.value.trim().length < 10) {
+            showFieldError(messageField, 'Message must be at least 10 characters');
+            isValid = false;
+        }
+
+        return isValid;
+    }
+
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        if (!validateForm(this)) {
+            return;
+        }
+
+        const submitBtn = this.querySelector('button[type="submit"]');
+        const originalText = submitBtn.textContent;
+        
+        // Show loading state
+        submitBtn.classList.add('btn-loading');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+
+        // Simulate form submission (replace with actual API call)
+        setTimeout(() => {
+            showNotification('Thank you for your message! We will get back to you soon.', 'success');
+            this.reset();
+            
+            // Reset button state
+            submitBtn.classList.remove('btn-loading');
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }, 1500);
+    });
+
+    // Clear errors on input
+    contactForm.querySelectorAll('input, textarea, select').forEach(field => {
+        field.addEventListener('input', function() {
+            clearFieldError(this);
+        });
+    });
+
+    // ==========================================
+    // NEWSLETTER FORM
+    // ==========================================
+
+    const newsletterForm = document.getElementById('newsletterForm');
+
+    newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const emailInput = this.querySelector('input[type="email"]');
+        const email = emailInput.value;
+
+        if (!email || !validateEmail(email)) {
+            showNotification('Please enter a valid email address', 'error');
+            return;
+        }
+
+        const submitBtn = this.querySelector('button');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '...';
+
+        setTimeout(() => {
+            showNotification('Thank you for subscribing to our newsletter!', 'success');
+            this.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Subscribe';
+        }, 1000);
+    });
+
+    // ==========================================
+    // NOTIFICATION SYSTEM
+    // ==========================================
+
+    function showNotification(message, type = 'success') {
+        const notification = document.createElement('div');
+        notification.className = `notification notification-${type}`;
+        notification.textContent = message;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.style.animation = 'slideOutRight 0.5s ease-out';
+            setTimeout(() => {
+                notification.remove();
+            }, 500);
+        }, 5000);
+    }
+
+    // ==========================================
+    // PROPERTY MODAL
+    // ==========================================
+
+    const modal = document.getElementById('propertyModal');
+    const modalOverlay = modal.querySelector('.modal-overlay');
+    const modalClose = modal.querySelector('.modal-close');
+    const modalPropertyName = document.getElementById('modalPropertyName');
+    const modalPropertyLocation = document.getElementById('modalPropertyLocation');
+    const viewBtns = document.querySelectorAll('.view-btn');
+
+    function openModal(propertyName, propertyLocation) {
+        modalPropertyName.textContent = propertyName;
+        modalPropertyLocation.textContent = propertyLocation;
+        modal.classList.add('active');
+        document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+        modal.classList.remove('active');
+        document.body.classList.remove('modal-open');
+    }
+
+    viewBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const propertyName = this.getAttribute('data-property');
+            const propertyLocation = this.getAttribute('data-location');
+            openModal(propertyName, propertyLocation);
+        });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    modalOverlay.addEventListener('click', closeModal);
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+            closeModal();
+        }
+    });
+
+    // Close modal when clicking the contact button
+    modal.querySelector('.btn').addEventListener('click', closeModal);
+
+    // ==========================================
+    // UTILITY FUNCTIONS
+    // ==========================================
+
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // ==========================================
+    // INITIALIZATION
+    // ==========================================
+
+    // Trigger initial checks
+    handleNavbarScroll();
+    handleBackToTop();
+    highlightNavigation();
+
+    console.log('%c🏠 FLACO PROPERTIES', 'color: #FFD700; font-size: 24px; font-weight: bold;');
+    console.log('%cElevating Real Estate Excellence in Nairobi', 'color: #000; font-size: 14px;');
+});
+    </script>
+</body>
+</html>
